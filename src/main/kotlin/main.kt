@@ -114,14 +114,14 @@ fun main() {
         val riz = ProduitAlimentaire("A1", "Riz", 20.0, 1000, "2027-01-01")
         val lait = ProduitAlimentaire("A2", "Lait", 10.0, 500, "2026-12-01")
 
-        val c1 = Commande(1, "2026-10-01", amine, laptop, 1);  c1.payer()
-        val c2 = Commande(2, "2026-10-02", sara, phone, 1);    c2.payer()
-        val c3 = Commande(3, "2026-10-03", amine, riz, 10);    c3.payer()
+        val c1 = Commande(1, "2026-10-01", amine, laptop, 1); c1.payer()
+        val c2 = Commande(2, "2026-10-02", sara, phone, 1); c2.payer()
+        val c3 = Commande(3, "2026-10-03", amine, riz, 10); c3.payer()
         val c4 = Commande(4, "2026-10-04", hicham, laptop, 2); c4.payer(); c4.annuler()
         val c5 = Commande(5, "2026-10-05", sara, lait, 20)
-        val c6 = Commande(6, "2026-10-06", rania, phone, 3);   c6.payer()
-        val c7 = Commande(7, "2026-10-07", amine, lait, 10);   c7.annuler()
-        val c8 = Commande(8, "2026-10-08", hicham, riz, 100);  c8.payer()
+        val c6 = Commande(6, "2026-10-06", rania, phone, 3); c6.payer()
+        val c7 = Commande(7, "2026-10-07", amine, lait, 10); c7.annuler()
+        val c8 = Commande(8, "2026-10-08", hicham, riz, 100); c8.payer()
 
         return listOf(c1, c2, c3, c4, c5, c6, c7, c8)
     }
@@ -134,7 +134,7 @@ fun main() {
     println("Montants : ${montants}")
 
     val superieureA1000 = commandes.filter { it.montantTotal() > 1000 }
-        println("Montants superieure a 1000 : ${superieureA1000.map { it.montantTotal() }}")
+    println("Montants superieure a 1000 : ${superieureA1000.map { it.montantTotal() }}")
 
     val triCroissant = commandes.sortedBy { it.montantTotal() }
     println("Montants triee par ordre croissant : ${triCroissant.map { it.montantTotal() }}")
@@ -142,6 +142,35 @@ fun main() {
     val triDecroissant = commandes.sortedByDescending { it.montantTotal() }
     println("Montants triee par ordre decroissant : ${triDecroissant.map { it.montantTotal() }}")
 
+    val auMoinsUnCommandeAnnule = commandes.any { it.statut == StatutDeCommande.CANCELLED }
+    println(auMoinsUnCommandeAnnule)
+
+    val touteLesCommandesSontPaye =
+        commandes.all { it.statut == StatutDeCommande.SHIPPED || it.statut == StatutDeCommande.PAID }
+    println(touteLesCommandesSontPaye)
+
+
+    val commandesPayeDeSafi = commandes
+        .filter { it.statut == StatutDeCommande.PAID && it.client.ville == "Safi" }
+        .sumOf { it.montantTotal() }
+
+    println(commandesPayeDeSafi)
+
+
+    val clientQuiAPasserLaPlusGrandeCommandePaye = commandes
+        .filter { it.statut == StatutDeCommande.PAID }
+        .maxByOrNull { it.montantTotal() }
+
+    println(clientQuiAPasserLaPlusGrandeCommandePaye?.client)
+
+    val clientAyantAuMoinsUnCommandeAnnule = commandes
+        .filter { it.statut == StatutDeCommande.CANCELLED }
+        .distinctBy { it.numero }
+        .map { it.client }
+
+    println(clientAyantAuMoinsUnCommandeAnnule)
+
+    println(laptop)
 
 
 }

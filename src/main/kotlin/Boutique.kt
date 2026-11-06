@@ -8,16 +8,18 @@ class Boutique {
                 return index
             }
         }
-        return 0
+        return -1
     }
 
     fun ajouter(p: Produit): Boolean {
-        if (p !in produits) {
-            produits.add(p)
-            return true
-        } else {
-            return false
+        var state: Boolean = false
+        for (prod in produits) {
+            if (prod.code == p.code) {
+                state = true
+            }
         }
+        produits.add(p)
+        return state
     }
 
     fun supprimer(code : String): Boolean {
